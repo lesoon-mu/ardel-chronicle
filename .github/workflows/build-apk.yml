@@ -23,11 +23,26 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK (완전 오프라인 · 자동업데이트 없음)
-        run: gradle assembleDebug --no-daemon
+      - name: Build APK (fixed signing key when secrets exist, debug fallback otherwise)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > app/ardel-release.jks
+            export KEYSTORE_FILE="$GITHUB_WORKSPACE/app/ardel-release.jks"
+            gradle assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/ArdelChronicle.apk
+          else
+            echo "::warning::Signing secrets not set; falling back to debug build"
+            gradle assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/ArdelChronicle.apk
+          fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ArdelChronicle-v1.0.6-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ArdelChronicle-v1.0.7-APK
+          path: app/build/outputs/apk/ArdelChronicle.apk
