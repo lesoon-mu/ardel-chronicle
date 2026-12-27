@@ -134,13 +134,11 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        // HTTPS 가상 출처로 로드 → IndexedDB / localStorage / Gamepad API / Canvas PNG 완벽 지원
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
         webView.requestFocus()
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        // 게임패드 B 버튼이 안드로이드 시스템 Back으로 오인되어 앱이 종료되는 현상 방지
         if (event.keyCode == KeyEvent.KEYCODE_BUTTON_B) {
             return webView.dispatchKeyEvent(event)
         }

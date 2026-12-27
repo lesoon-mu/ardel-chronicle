@@ -11,8 +11,8 @@ android {
         applicationId = "com.ardel.chronicle"
         minSdk = 24
         targetSdk = 34
-        versionCode = 11
-        versionName = "0.9.2"
+        versionCode = 17
+        versionName = "1.0.3"
     }
 
     buildTypes {
