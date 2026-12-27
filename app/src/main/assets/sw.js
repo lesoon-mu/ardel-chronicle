@@ -1,6 +1,6 @@
-// 아르델 대륙 연대기 PWA 오프라인 Service Worker (v1.0.3)
-const CORE_CACHE  = 'ardel-chronicle-core-v103';
-const MEDIA_CACHE = 'ardel-chronicle-media-v103';
+// 아르델 대륙 연대기 PWA 오프라인 Service Worker (v1.0.6)
+const CORE_CACHE  = 'ardel-chronicle-core-v106';
+const MEDIA_CACHE = 'ardel-chronicle-media-v106';
 const CORE_ASSETS = [
   './',
   './index.html',
